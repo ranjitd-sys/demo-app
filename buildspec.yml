@@ -1,0 +1,28 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - node --version
+      - npm --version
+  pre_build:
+    commands:
+      - npm run check
+  build:
+    commands:
+      - echo "Packaging OrbitX demo app"
+
+artifacts:
+  files:
+    - package.json
+    - server.js
+    - ecosystem.config.cjs
+    - appspec.yml
+    - public/**/*
+    - scripts/**/*
+    - deploy/**/*
+  exclude-paths:
+    - node_modules/**/*
+    - logs/**/*

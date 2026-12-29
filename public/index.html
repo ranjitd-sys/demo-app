@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OrbitX Demo App</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1020;
+        --panel: #131a2f;
+        --panel-2: #1a2340;
+        --text: #e8ecff;
+        --muted: #9aa6c8;
+        --accent: #63e6be;
+        --accent-2: #7c9cff;
+        --danger: #ff7b8a;
+        --border: #273356;
+        --radius: 14px;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(900px 500px at 10% -10%, rgba(124, 156, 255, 0.18), transparent 60%),
+          radial-gradient(700px 500px at 110% 10%, rgba(99, 230, 190, 0.12), transparent 55%),
+          var(--bg);
+        color: var(--text);
+      }
+
+      main {
+        width: min(1050px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 56px 0 72px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: rgba(19, 26, 47, 0.7);
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px var(--accent);
+      }
+
+      h1 {
+        margin: 18px 0 10px;
+        font-size: clamp(34px, 6vw, 58px);
+        line-height: 1.03;
+        letter-spacing: -0.03em;
+      }
+
+      h1 span {
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        max-width: 720px;
+        margin: 0 0 34px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.65;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+      }
+
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: linear-gradient(180deg, rgba(26, 35, 64, 0.95), rgba(19, 26, 47, 0.95));
+        padding: 22px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      }
+
+      .card h2 {
+        margin: 0 0 14px;
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .status strong {
+        font-size: 26px;
+        letter-spacing: -0.02em;
+      }
+
+      .status .pill {
+        margin-left: auto;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: rgba(99, 230, 190, 0.12);
+        color: var(--accent);
+        border: 1px solid rgba(99, 230, 190, 0.3);
+      }
+
+      .status .pill.bad {
+        background: rgba(255, 123, 138, 0.12);
+        color: var(--danger);
+        border-color: rgba(255, 123, 138, 0.3);
+      }
+
+      dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 18px;
+        margin: 0;
+      }
+
+      dt {
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      dd {
+        margin: 2px 0 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 14px;
+        word-break: break-word;
+      }
+
+      .endpoints {
+        display: grid;
+        gap: 10px;
+      }
+
+      .endpoint {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: rgba(11, 16, 32, 0.5);
+        text-decoration: none;
+        color: var(--text);
+        transition: border-color 120ms ease, transform 120ms ease;
+      }
+
+      .endpoint:hover {
+        border-color: var(--accent-2);
+        transform: translateY(-1px);
+      }
+
+      .method {
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: rgba(124, 156, 255, 0.14);
+        color: var(--accent-2);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .endpoint code {
+        font-size: 13px;
+      }
+
+      .endpoint small {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      footer {
+        margin-top: 34px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      footer code {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow"><span class="dot"></span> OrbitX QA demo</div>
+      <h1>Node app, <span>up and under PM2</span>.</h1>
+      <p class="lead">
+        A zero-dependency HTTP service for the OrbitX QA tunnel and CI/CD demo. It exposes a
+        health check for load balancers and CodeDeploy validation, runtime metadata for
+        debugging, and a simple load endpoint for testing.
+      </p>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Live status</h2>
+          <div class="status">
+            <strong id="status-text">Checking…</strong>
+            <span class="pill" id="status-pill">wait</span>
+          </div>
+          <dl>
+            <div>
+              <dt>Version</dt>
+              <dd id="info-version">—</dd>
+            </div>
+            <div>
+              <dt>PID</dt>
+              <dd id="info-pid">—</dd>
+            </div>
+            <div>
+              <dt>Node</dt>
+              <dd id="info-node">—</dd>
+            </div>
+            <div>
+              <dt>Host</dt>
+              <dd id="info-host">—</dd>
+            </div>
+            <div>
+              <dt>Uptime</dt>
+              <dd id="info-uptime">—</dd>
+            </div>
+            <div>
+              <dt>RSS</dt>
+              <dd id="info-rss">—</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="card">
+          <h2>Endpoints</h2>
+          <div class="endpoints">
+            <a class="endpoint" href="/health">
+              <span class="method">GET</span>
+              <code>/health</code>
+              <small>liveness</small>
+            </a>
+            <a class="endpoint" href="/api/info">
+              <span class="method">GET</span>
+              <code>/api/info</code>
+              <small>runtime</small>
+            </a>
+            <a class="endpoint" href="/api/echo?hello=orbitx">
+              <span class="method">GET</span>
+              <code>/api/echo</code>
+              <small>request echo</small>
+            </a>
+            <a class="endpoint" href="/api/work?ms=50">
+              <span class="method">GET</span>
+              <code>/api/work?ms=50</code>
+              <small>CPU demo</small>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        Managed by PM2: <code>pm2 status</code> · <code>pm2 logs orbitx-demo-app</code> ·
+        <code>pm2 restart orbitx-demo-app</code>. Load test:
+        <code>npm run load</code> or set <code>TARGET_URL</code>,
+        <code>CONCURRENCY</code>, and <code>DURATION_SECONDS</code>.
+      </footer>
+    </main>
+
+    <script>
+      const statusText = document.getElementById("status-text");
+      const statusPill = document.getElementById("status-pill");
+      const fields = {
+        version: document.getElementById("info-version"),
+        pid: document.getElementById("info-pid"),
+        node: document.getElementById("info-node"),
+        host: document.getElementById("info-host"),
+        uptime: document.getElementById("info-uptime"),
+        rss: document.getElementById("info-rss"),
+      };
+
+      function formatUptime(seconds) {
+        const s = Number(seconds) || 0;
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        return h > 0 ? `${h}h ${m}m ${r}s` : m > 0 ? `${m}m ${r}s` : `${r}s`;
+      }
+
+      async function refresh() {
+        try {
+          const [health, info] = await Promise.all([
+            fetch("/health", { cache: "no-store" }).then((r) => r.json()),
+            fetch("/api/info", { cache: "no-store" }).then((r) => r.json()),
+          ]);
+
+          statusText.textContent = health.status === "ok" ? "Healthy" : "Degraded";
+          statusPill.textContent = health.status === "ok" ? "online" : "check";
+          statusPill.classList.toggle("bad", health.status !== "ok");
+
+          fields.version.textContent = info.version || "—";
+          fields.pid.textContent = info.pid || "—";
+          fields.node.textContent = info.node || "—";
+          fields.host.textContent = info.hostname || "—";
+          fields.uptime.textContent = formatUptime(info.uptimeSeconds);
+          fields.rss.textContent = info.memory ? `${info.memory.rssMb} MB` : "—";
+        } catch {
+          statusText.textContent = "Unreachable";
+          statusPill.textContent = "offline";
+          statusPill.classList.add("bad");
+        }
+      }
+
+      refresh();
+      setInterval(refresh, 5000);
+    </script>
+  </body>
+</html>

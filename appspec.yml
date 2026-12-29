@@ -1,0 +1,36 @@
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /opt/orbitx-demo-app
+    overwrite: true
+permissions:
+  - object: /opt/orbitx-demo-app
+    pattern: "**"
+    owner: ec2-user
+    group: ec2-user
+    mode: 755
+    type:
+      - file
+      - directory
+hooks:
+  ApplicationStop:
+    - location: deploy/stop.sh
+      timeout: 60
+      runas: root
+  BeforeInstall:
+    - location: deploy/before_install.sh
+      timeout: 300
+      runas: root
+  AfterInstall:
+    - location: deploy/after_install.sh
+      timeout: 300
+      runas: root
+  ApplicationStart:
+    - location: deploy/start.sh
+      timeout: 120
+      runas: root
+  ValidateService:
+    - location: deploy/validate.sh
+      timeout: 60
+      runas: root
